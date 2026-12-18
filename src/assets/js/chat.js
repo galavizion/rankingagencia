@@ -192,6 +192,7 @@
     const line = pool[Math.floor(Math.random() * pool.length)];
     used.add(line);
     say(line);
+    document.dispatchEvent(new CustomEvent("bot:comment", { detail: { key } }));
   }
 
   teaserEl.addEventListener("click", (e) => {
