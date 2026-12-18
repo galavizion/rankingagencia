@@ -1,15 +1,15 @@
 ---
 layout: base.njk
 title: Blog
-description: Artículos sobre SEO técnico, desarrollo headless y sistemas de IA para negocios.
+description: Ideas claras sobre SEO, tiendas en línea y asistentes con IA para vender más.
 permalink: /blog/
 ---
 
 <section class="blog-hero section">
   <div class="container">
     <p class="section__label">Conocimiento sin filtro</p>
-    <h1 class="section__title">Blog de Ranking Agencia</h1>
-    <p class="blog-hero__sub">SEO técnico, desarrollo headless y sistemas de IA que facturan.</p>
+    <h1 class="section__title">Blog de Ranking</h1>
+    <p class="blog-hero__sub">Cómo lograr que te encuentren, te contesten y vendas más.</p>
   </div>
 </section>
 
@@ -37,7 +37,7 @@ permalink: /blog/
       {% endfor %}
     </div>
     {% else %}
-    <p class="blog-empty">Los artículos están en camino. Mientras tanto, <a href="https://wa.me/528180000000" target="_blank" rel="noopener">habla con nosotros en WhatsApp</a>.</p>
+    <p class="blog-empty">Los artículos están en camino. Mientras tanto, <a href="{{ '' | wa }}" target="_blank" rel="noopener">habla con nosotros en WhatsApp</a>.</p>
     {% endif %}
   </div>
 </section>

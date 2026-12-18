@@ -11,7 +11,14 @@ module.exports = function (eleventyConfig) {
     return d.toLocaleDateString("es-MX");
   });
 
-  eleventyConfig.addFilter("truncate", function (str, len) {
+  // {{ "Hola" | wa }} → enlace de WhatsApp con el mensaje ya escrito
+  eleventyConfig.addFilter("wa", function (message) {
+    const { whatsapp } = require("./src/_data/site.js");
+    const text = message ? `?text=${encodeURIComponent(message)}` : "";
+    return `https://wa.me/${whatsapp}${text}`;
+  });
+
+  eleventyConfig.addFilter("truncate",function (str, len) {
     if (!str) return "";
     const text = str.replace(/<[^>]+>/g, "");
     return text.length > len ? text.slice(0, len) + "…" : text;

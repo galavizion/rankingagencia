@@ -1,29 +1,47 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ title }} | Ranking Agencia</title>
-  <meta name="description" content="{{ description or 'Infraestructura digital que hace ganar dinero. Desarrollo headless, SEO técnico y sistemas de IA con memoria contextual.' }}" />
+  <title>{{ title }} | {{ site.name }} · {{ site.tagline }}</title>
+  <meta name="description" content="{{ description or 'Ranking es una agencia de ventas digitales con IA en Monterrey: hacemos que te encuentren en Google y en la IA, atendemos tus mensajes y te avisamos cada vez que vendes.' }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:title" content="{{ title }} | {{ site.name }}" />
+  <meta property="og:description" content="{{ description or site.tagline }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/style.css" />
-  <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
+  <link rel="icon" href="/assets/img/ranking.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "{{ site.name }}",
+    "description": "{{ site.tagline }}. Web y tiendas en línea, SEO para Google y para la IA, y Prospekto: asistente de ventas con IA para WhatsApp, Instagram y Facebook.",
+    "areaServed": "MX",
+    "address": { "@type": "PostalAddress", "addressLocality": "Monterrey", "addressRegion": "NL", "addressCountry": "MX" },
+    "knowsAbout": ["SEO", "Tiendas en línea", "Asistentes de ventas con IA", "WhatsApp Business"]
+  }
+  </script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header__inner">
       <a href="/" class="logo">
-        <img src="/assets/img/ranking.svg" alt="Ranking Agencia" class="logo__img" height="36" />
+        <img src="/assets/img/ranking.svg" alt="Ranking · {{ site.tagline }}" class="logo__img" height="36" />
       </a>
       <nav class="nav">
-        <a href="/#demos">Demos</a>
+        <a href="/#como">Cómo funciona</a>
+        <a href="/#prospekto">Prospekto</a>
+        <a href="/#lola">Lola</a>
         <a href="/#casos">Casos</a>
         <a href="/#servicios">Servicios</a>
         <a href="/blog/">Blog</a>
-        <a class="btn btn--nav" href="https://wa.me/528180000000?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20servicios" target="_blank" rel="noopener">Hablar con IA</a>
+        <a class="btn btn--nav" href="{{ 'Hola, quiero saber más sobre sus servicios' | wa }}" target="_blank" rel="noopener">Hablar con nosotros</a>
       </nav>
     </div>
   </header>
@@ -34,27 +52,34 @@
 
   <footer class="site-footer">
     <div class="container footer__inner">
-      <p class="footer__brand"><span class="logo__rank">Ranking</span><span class="logo__agency">Agencia</span></p>
-      <p class="footer__copy">© {{ "now" | date("yyyy") }} Ranking Agencia · Monterrey, México</p>
+      <div>
+        <p class="footer__brand"><span class="logo__rank">Ranking</span> <span class="logo__agency">· {{ site.tagline }}</span></p>
+        <p class="footer__copy">© {{ "now" | date("yyyy") }} Ranking · {{ site.city }}</p>
+      </div>
       <nav class="footer__nav">
-        <a href="/blog/">Blog</a>
+        <a href="/#prospekto">Prospekto</a>
         <a href="/#servicios">Servicios</a>
-        <a href="https://wa.me/528180000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="/blog/">Blog</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="{{ '' | wa }}" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://e6n3tgu1.sanity.studio/" target="_blank" rel="noopener" class="footer__nav-admin">Studio ↗</a>
       </nav>
     </div>
   </footer>
 
+  {# El system prompt NO se manda al navegador: el servidor lo lee de Sanity (api/chat.js) #}
   <script>
     window.BOT_CONFIG = {
       name:         {{ botconfig.name | dump | safe }},
       avatar:       {{ botconfig.avatar | dump | safe }},
       greeting:     {{ botconfig.greeting | dump | safe }},
-      systemPrompt: {{ botconfig.systemPrompt | dump | safe }},
       voiceEnabled: {{ botconfig.voiceEnabled | dump | safe }}
     };
   </script>
+  <script src="/assets/js/interest.js" defer></script>
   <script src="/assets/js/orbs.js" defer></script>
+  <script src="/assets/js/fx.js" defer></script>
+  <script src="/assets/js/demo.js" defer></script>
   <script src="/assets/js/chat.js" defer></script>
 
 </body>
